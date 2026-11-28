@@ -6,7 +6,7 @@ export default function ComparisonBanner({
   valueLost,
   gainPercentage,
   unitLabel = 'pts',
-  greedyMethodLabel = 'Algoritmo Guloso',
+  greedyMethodLabel = 'Algoritmo Ambicioso',
 }) {
   const greedyFailed = valueLost > 0;
   const greedyRatio = dpValue > 0 ? Math.min(100, Math.round((greedyValue / dpValue) * 100)) : 100;
@@ -33,7 +33,7 @@ export default function ComparisonBanner({
           </div>
         </div>
 
-        {/* Card Guloso */}
+        {/* Card Algoritmo Ambicioso */}
         <div className="bg-amber-50/70 border border-amber-200 rounded-xl p-4 shadow-xs flex flex-col justify-between">
           <div className="flex items-center justify-between gap-2">
             <span className="text-xs font-bold text-amber-800 uppercase tracking-wider truncate">
@@ -79,7 +79,7 @@ export default function ComparisonBanner({
             </span>
             {greedyFailed && (
               <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 border border-indigo-200">
-                Guloso Falhou
+                Ambicioso Falhou
               </span>
             )}
           </div>
@@ -106,12 +106,12 @@ export default function ComparisonBanner({
           <p className="text-[11px] text-slate-500 mt-2 leading-snug">
             {greedyFailed
               ? `A escolha ambiciosa local deixou ${valueLost} ${unitLabel} na mesa.`
-              : 'Neste conjunto de parâmetros, a heurística gulosa atingiu o mesmo valor ótimo.'}
+              : 'Neste conjunto de parâmetros, o algoritmo ambicioso atingiu o mesmo valor ótimo.'}
           </p>
         </div>
       </div>
 
-      {/* Faixa de alerta didático quando o Guloso perde */}
+      {/* Faixa de alerta didático quando o Algoritmo Ambicioso perde */}
       {greedyFailed && (
         <div className="flex items-start gap-2.5 px-4 py-2.5 rounded-lg bg-indigo-50 border border-indigo-200/80 text-xs text-indigo-900">
           <svg
@@ -128,9 +128,9 @@ export default function ComparisonBanner({
             />
           </svg>
           <span>
-            <strong>Por que a PD venceu?</strong> O algoritmo guloso decide localmente sem reconsiderar
+            <strong>Por que a PD venceu?</strong> O algoritmo ambicioso decide localmente sem reconsiderar
             escolhas anteriores. A Programação Dinâmica avalia os subproblemas sobrepostos e garante
-            a combinação de maior valor global (<strong>+{gainPercentage}%</strong> sobre o guloso).
+            a combinação de maior valor global (<strong>+{gainPercentage}%</strong> sobre o algoritmo ambicioso).
           </span>
         </div>
       )}

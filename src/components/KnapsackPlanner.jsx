@@ -128,10 +128,10 @@ export default function KnapsackPlanner() {
           valueLost={analysis.greedyComparison.valueLost}
           gainPercentage={analysis.greedyComparison.gainPercentage}
           unitLabel="valor"
-          greedyMethodLabel="Guloso (Razão vᵢ / wᵢ)"
+          greedyMethodLabel="Algoritmo Ambicioso (Razão vᵢ / wᵢ)"
         />
 
-        {/* Comparativo Lado a Lado: PD vs Guloso */}
+        {/* Comparativo Lado a Lado: PD vs Algoritmo Ambicioso */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           {/* Coluna PD */}
           <div className="border border-emerald-200 bg-emerald-50/30 rounded-xl p-4 flex flex-col justify-between">
@@ -191,13 +191,13 @@ export default function KnapsackPlanner() {
             </div>
           </div>
 
-          {/* Coluna Guloso */}
+          {/* Coluna Algoritmo Ambicioso */}
           <div className="border border-amber-200 bg-amber-50/30 rounded-xl p-4 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between mb-3">
                 <h3 className="text-sm font-bold text-amber-900 uppercase tracking-wider flex items-center gap-2">
                   <span className="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block" />
-                  Seleção Gulosa (Maior vᵢ / wᵢ)
+                  Seleção Ambiciosa (Maior vᵢ / wᵢ)
                 </h3>
                 <span className="text-xs font-mono font-bold text-amber-800 bg-amber-100 px-2 py-0.5 rounded">
                   {analysis.greedyComparison.totalWeightUsed} / {capacityW} créd. ·{' '}
@@ -207,7 +207,7 @@ export default function KnapsackPlanner() {
 
               {analysis.greedyComparison.selectedItems.length === 0 ? (
                 <p className="text-xs text-slate-500 italic py-4 text-center">
-                  Nenhum item selecionado pela heurística gulosa.
+                  Nenhum item selecionado pelo algoritmo ambicioso.
                 </p>
               ) : (
                 <div className="space-y-2">
@@ -438,7 +438,7 @@ export default function KnapsackPlanner() {
                           )}
                           {inGreedy && (
                             <span className="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-amber-100 text-amber-800">
-                              Guloso
+                              Ambicioso
                             </span>
                           )}
                         </div>

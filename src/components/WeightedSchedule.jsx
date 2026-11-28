@@ -134,7 +134,7 @@ export default function WeightedSchedule() {
           valueLost={analysis.greedyComparison.valueLost}
           gainPercentage={analysis.greedyComparison.gainPercentage}
           unitLabel="pts"
-          greedyMethodLabel="Guloso (Earliest Finish Time)"
+          greedyMethodLabel="Algoritmo Ambicioso (Earliest Finish Time)"
         />
 
         {/* Diagrama de Gantt */}
@@ -148,7 +148,7 @@ export default function WeightedSchedule() {
                 <span className="w-3 h-3 rounded bg-emerald-500 inline-block" /> PD (Ótimo)
               </span>
               <span className="flex items-center gap-1.5">
-                <span className="w-3 h-3 rounded bg-amber-400 inline-block" /> Guloso (EFT)
+                <span className="w-3 h-3 rounded bg-amber-400 inline-block" /> Ambicioso (EFT)
               </span>
               <span className="flex items-center gap-1.5">
                 <span className="w-3 h-3 rounded bg-emerald-600 ring-2 ring-amber-400 inline-block" /> Ambos
@@ -426,7 +426,7 @@ export default function WeightedSchedule() {
                           )}
                           {inGreedy && (
                             <span className="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-amber-100 text-amber-800">
-                              Guloso
+                              Ambicioso
                             </span>
                           )}
                         </div>

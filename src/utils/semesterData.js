@@ -12,7 +12,7 @@
 export const schedulePresets = {
   unbDefault: {
     label: 'Semestre FGA-UnB (10 Disciplinas)',
-    description: 'Grade completa de 08:00 às 18:00. O Guloso (EFT) fica preso em matérias curtas de baixo peso (50 pts), enquanto a PD atinge 106 pts.',
+    description: 'Grade completa de 08:00 às 18:00. O Algoritmo Ambicioso (EFT) fica preso em matérias curtas de baixo peso (50 pts), enquanto a PD atinge 106 pts.',
     jobs: [
       { id: 'SEM',  code: 'FGA-000101', name: 'Seminários em Engenharia',              start: '08:00', finish: '09:30', weight: 6 },
       { id: 'PAA',  code: 'CIC-117536', name: 'Projeto e Análise de Algoritmos',       start: '08:00', finish: '10:00', weight: 18 },
@@ -27,8 +27,8 @@ export const schedulePresets = {
     ],
   },
   greedyTrap: {
-    label: 'Armadilha do Guloso (Slide 7)',
-    description: 'Mostra o Guloso (Módulo 2) escolhendo peso 1 e perdendo peso 999.',
+    label: 'Armadilha do Algoritmo Ambicioso (Slide 7)',
+    description: 'Mostra o Algoritmo Ambicioso (Módulo 2) escolhendo peso 1 e perdendo peso 999.',
     jobs: [
       { id: 'OPT1', code: 'FGA-000001', name: 'Optativa Curta (Baixa Prioridade)', start: '08:00', finish: '10:00', weight: 1 },
       { id: 'TCC1', code: 'FGA-208700', name: 'TCC 1 / Projeto Obrigatório',       start: '08:00', finish: '16:00', weight: 999 },
@@ -44,7 +44,7 @@ export const schedulePresets = {
 export const knapsackPresets = {
   classicSlide: {
     label: 'Caso Clássico (Slides 24–29, W = 11)',
-    description: 'Guloso por razão v/w faz 35 ({5, 2, 1}); PD ótima faz 40 ({3, 4}).',
+    description: 'Algoritmo Ambicioso por razão v/w faz 35 ({5, 2, 1}); PD ótima faz 40 ({3, 4}).',
     defaultCapacity: 11,
     maxCapacity: 20,
     items: [
@@ -57,7 +57,7 @@ export const knapsackPresets = {
   },
   unbSemester: {
     label: 'Semestre FGA-UnB (7 Atividades, W = 16)',
-    description: 'Guloso prioriza PI2 (razão 5.11) e soma 70; PD combina PAA + ADS e atinge 80.',
+    description: 'Algoritmo Ambicioso prioriza PI2 (razão 5.11) e soma 70; PD combina PAA + ADS e atinge 80.',
     defaultCapacity: 16,
     maxCapacity: 24,
     items: [

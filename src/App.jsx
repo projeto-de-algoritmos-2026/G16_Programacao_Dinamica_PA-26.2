@@ -31,7 +31,7 @@ function App() {
             UnB Grade Planner Pro
           </h1>
           <p className="text-slate-600 mt-2 font-medium max-w-2xl mx-auto text-sm md:text-base">
-            Comparação interativa entre heurísticas Gulosas e Programação Dinâmica na otimização de
+            Comparação interativa entre Algoritmos Ambiciosos e Programação Dinâmica na otimização de
             horários ponderados e alocação de créditos.
           </p>
 

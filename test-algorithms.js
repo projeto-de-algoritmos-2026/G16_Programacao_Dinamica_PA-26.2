@@ -1,11 +1,13 @@
 // test-algorithms.js
 // Suite de validação formal — Módulo 4: Programação Dinâmica (UnB Grade Planner Pro)
+// Nota: execute `git pull origin main` antes de rodar para garantir os presets atualizados em semesterData.js.
 import {
   solveWeightedIntervalScheduling,
   solveKnapsack01,
   toMinutes,
   toTimeString,
 } from './src/utils/dynamicProgramming.js';
+import { schedulePresets, knapsackPresets } from './src/utils/semesterData.js';
 
 let passed = 0;
 let failed = 0;
@@ -24,16 +26,16 @@ console.log('\n=================================================');
 console.log('1. TESTES: WEIGHTED INTERVAL SCHEDULING (Cap. 6.1)');
 console.log('=================================================');
 
-// Teste 1: Armadilha do Guloso (Slide 7 — Kleinberg & Tardos)
+// Teste 1: Armadilha do Algoritmo Ambicioso (Slide 7 — Kleinberg & Tardos)
 const greedyTrapJobs = [
   { id: 'a', name: 'Matéria Curta', start: 0, finish: 3, weight: 1 },
   { id: 'b', name: 'Matéria Prioritária', start: 0, finish: 10, weight: 999 },
 ];
 const trapResult = solveWeightedIntervalScheduling(greedyTrapJobs);
-assert(trapResult.optimalValue === 999, 'Slide 7: PD seleciona valor ótimo 999 em vez da armadilha gulosa');
+assert(trapResult.optimalValue === 999, 'Slide 7: PD seleciona valor ótimo 999 em vez da armadilha ambiciosa');
 assert(trapResult.selectedJobIds.length === 1 && trapResult.selectedJobIds[0] === 'b', 'Slide 7: Reconstrução seleciona exatamente o job b');
-assert(trapResult.greedyComparison.totalValue === 1, 'Slide 7: Algoritmo Guloso (EFT) cai na armadilha e obtém apenas 1');
-assert(trapResult.greedyComparison.valueLost === 998, 'Slide 7: Perda do algoritmo guloso calculada corretamente (998)');
+assert(trapResult.greedyComparison.totalValue === 1, 'Slide 7: Algoritmo Ambicioso (EFT) cai na armadilha e obtém apenas 1');
+assert(trapResult.greedyComparison.valueLost === 998, 'Slide 7: Perda do Algoritmo Ambicioso calculada corretamente (998)');
 
 // Teste 2: Exemplo clássico de 8 intervalos (Slide 8 — verificação de p(j))
 const slide8Jobs = [
@@ -79,7 +81,7 @@ console.log('=================================================');
 
 // Teste 5: Exemplo clássico dos Slides 24–29 (W = 11)
 // Itens: {1:(w=1,v=1), 2:(w=2,v=6), 3:(w=5,v=18), 4:(w=6,v=22), 5:(w=7,v=28)}
-// Guloso (v/w) escolhe {5, 2, 1} = 35 | PD ótima escolhe {3, 4} = 40
+// Algoritmo Ambicioso (v/w) escolhe {5, 2, 1} = 35 | PD ótima escolhe {3, 4} = 40
 const slideKnapsackItems = [
   { id: 'item1', name: 'Item 1', weight: 1, value: 1 },
   { id: 'item2', name: 'Item 2', weight: 2, value: 6 },
@@ -92,8 +94,8 @@ assert(ksSlideResult.optimalValue === 40, 'Slide 29: Mochila 0-1 encontra valor 
 assert(ksSlideResult.dpMatrix[5][11] === 40 && ksSlideResult.dpMatrix[3][5] === 18, 'Slide 29: Células intermediárias da matriz M[i][w] batem com o livro');
 assert(ksSlideResult.selectedItemIds.join(',') === 'item3,item4', 'Slide 29: Backtracking reconstrói exatamente {Item 3, Item 4}');
 assert(ksSlideResult.totalWeightUsed === 11 && ksSlideResult.remainingCapacity === 0, 'Slide 29: Peso utilizado = 11 (capacidade exata)');
-assert(ksSlideResult.greedyComparison.totalValue === 35, 'Slide 25: Heurística gulosa (v/w) obtém apenas 35 ({5, 2, 1})');
-assert(ksSlideResult.greedyComparison.valueLost === 5, 'Slide 25: Diferença de 5 pontos entre PD (40) e Guloso (35) comprovada');
+assert(ksSlideResult.greedyComparison.totalValue === 35, 'Slide 25: Heurística ambiciosa (v/w) obtém apenas 35 ({5, 2, 1})');
+assert(ksSlideResult.greedyComparison.valueLost === 5, 'Slide 25: Diferença de 5 pontos entre PD (40) e Algoritmo Ambicioso (35) comprovada');
 assert(
   ksSlideResult.backtrackPath[0].i === 5 &&
     ksSlideResult.backtrackPath[0].w === 11 &&
@@ -116,6 +118,52 @@ const ksTooHeavy = solveKnapsack01(
   10
 );
 assert(ksTooHeavy.optimalValue === 0 && ksTooHeavy.selectedItems.length === 0, 'Quando todos os itens excedem W, nenhum item é escolhido');
+
+console.log('\n=================================================');
+console.log('3. TESTES: PRESETS REAIS FGA-UnB (semesterData.js)');
+console.log('=================================================');
+
+// Teste 7: Preset Semestre FGA-UnB (10 Disciplinas) no Weighted Interval Scheduling
+const unbScheduleResult = solveWeightedIntervalScheduling(schedulePresets.unbDefault.jobs);
+assert(unbScheduleResult.optimalValue === 106, 'Preset unbDefault: PD atinge 106 pts na grade FGA-UnB');
+assert(
+  unbScheduleResult.selectedJobIds.join(',') === 'PAA,PI2,SBD1,ADS,FRC',
+  'Preset unbDefault: PD seleciona PAA, PI2, SBD1, ADS e FRC'
+);
+assert(unbScheduleResult.greedyComparison.totalValue === 50, 'Preset unbDefault: Algoritmo Ambicioso (EFT) soma apenas 50 pts');
+assert(
+  unbScheduleResult.greedyComparison.valueLost === 56 &&
+    unbScheduleResult.greedyComparison.gainPercentage === 112,
+  'Preset unbDefault: Perda de 56 pts (+112% de ganho da PD) validada'
+);
+
+// Teste 8: Preset Armadilha do Algoritmo Ambicioso no semesterData.js
+const unbTrapResult = solveWeightedIntervalScheduling(schedulePresets.greedyTrap.jobs);
+assert(unbTrapResult.optimalValue === 999, 'Preset greedyTrap: PD seleciona 999 pts');
+assert(unbTrapResult.greedyComparison.totalValue === 1, 'Preset greedyTrap: Algoritmo Ambicioso seleciona apenas 1 pt');
+
+// Teste 9: Preset Clássico da Mochila 0-1 no semesterData.js
+const unbClassicKsResult = solveKnapsack01(
+  knapsackPresets.classicSlide.items,
+  knapsackPresets.classicSlide.defaultCapacity
+);
+assert(unbClassicKsResult.optimalValue === 40, 'Preset classicSlide (W=11): PD atinge 40');
+assert(unbClassicKsResult.selectedItemIds.join(',') === 'it3,it4', 'Preset classicSlide: Backtracking seleciona it3,it4');
+assert(unbClassicKsResult.greedyComparison.totalValue === 35, 'Preset classicSlide: Algoritmo Ambicioso soma 35');
+
+// Teste 10: Preset Semestre FGA-UnB (7 Atividades, W = 16) na Mochila 0-1
+const unbSemesterKsResult = solveKnapsack01(
+  knapsackPresets.unbSemester.items,
+  knapsackPresets.unbSemester.defaultCapacity
+);
+assert(unbSemesterKsResult.optimalValue === 80, 'Preset unbSemester (W=16): PD atinge 80 de valor');
+assert(
+  unbSemesterKsResult.selectedItemIds.join(',') === 'ADS,PAA',
+  'Preset unbSemester: PD combina ADS + PAA utilizando exatamente 16 créditos'
+);
+assert(unbSemesterKsResult.totalWeightUsed === 16, 'Preset unbSemester: Peso total usado = 16');
+assert(unbSemesterKsResult.greedyComparison.totalValue === 70, 'Preset unbSemester: Algoritmo Ambicioso (v/w) soma apenas 70');
+assert(unbSemesterKsResult.greedyComparison.valueLost === 10, 'Preset unbSemester: Diferença de 10 pontos entre PD (80) e Ambicioso (70)');
 
 console.log('\n-------------------------------------------------');
 console.log(`Resumo dos Testes: ${passed} passaram | ${failed} falharam\n`);

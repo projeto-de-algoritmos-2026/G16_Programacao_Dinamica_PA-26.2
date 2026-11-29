@@ -4,7 +4,7 @@
  * Dupla 16: Rodrigo Henrique Donato (@Fofodoido) & Daniel de Oliveira Lira (@Daniellira540)
  *
  * Implementação 100% do zero (sem bibliotecas externas nem métodos prontos de ordenação),
- * desacoplada de React/DOM e baseada em Kleinberg & Tardos (Capítulo 6: Seções 6.1 e 6.4).
+ * desacoplada de React/DOM, com Weighted Interval Scheduling e Knapsack 0-1.
  */
 
 // ==========================================
@@ -13,7 +13,7 @@
 
 /**
  * Converte string de horário ("HH:MM") para minutos desde 00:00.
- * Também aceita números diretamente (ex.: unidades abstratas 0..11 dos slides).
+ * Também aceita números diretamente (ex.: unidades abstratas de tempo).
  */
 export const toMinutes = (time) => {
   if (typeof time === 'number') return Number.isFinite(time) ? time : 0;
@@ -76,7 +76,7 @@ export const mergeSort = (arr, compareFn) => {
 };
 
 // ==========================================
-// 2. WEIGHTED INTERVAL SCHEDULING (Seção 6.1)
+// 2. WEIGHTED INTERVAL SCHEDULING
 // Complexidade: O(n log n) tempo | O(n) espaço
 // ==========================================
 
@@ -115,8 +115,8 @@ export const computePredecessors = (sortedJobs) => {
 };
 
 /**
- * Estratégia Gulosa (Earliest Finish Time — Módulo 2) usada para contraste visual,
- * demonstrando por que o algoritmo ambicioso falha quando há pesos arbitrários.
+ * Estratégia Ambiciosa (Earliest Finish Time) usada para contraste visual,
+ * demonstrando por que a escolha local falha quando há pesos arbitrários.
  */
 export const greedyIntervalScheduling = (sortedJobs) => {
   const selectedJobs = [];
@@ -268,7 +268,7 @@ export const solveWeightedIntervalScheduling = (jobs) => {
 
   const optimalValue = dpTable[n];
 
-  // 5. Comparativo direto com o algoritmo Guloso (Módulo 2)
+  // 5. Comparativo direto com o Algoritmo Ambicioso (EFT)
   const greedyResult = greedyIntervalScheduling(sortedJobs);
   const valueLost = optimalValue - greedyResult.totalValue;
   const gainPercentage =
@@ -296,12 +296,12 @@ export const solveWeightedIntervalScheduling = (jobs) => {
 };
 
 // ==========================================
-// 3. PROBLEMA DA MOCHILA 0-1 / KNAPSACK (Seção 6.4)
+// 3. PROBLEMA DA MOCHILA 0-1 / KNAPSACK
 // Complexidade: O(n * W) tempo e espaço (pseudopolinomial)
 // ==========================================
 
 /**
- * Heurística Gulosa por maior razão valor/peso (v_i / w_i) — Slide 25.
+ * Heurística ambiciosa por maior razão valor/peso (v_i / w_i).
  * Utilizada no frontend para demonstrar casos onde a escolha local não é ótima.
  */
 export const greedyKnapsackByRatio = (items, capacityW) => {

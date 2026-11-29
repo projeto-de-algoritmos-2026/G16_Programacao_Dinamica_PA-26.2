@@ -24,7 +24,7 @@ function App() {
         <header className="max-w-6xl mx-auto mb-8 text-center">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-slate-200 shadow-xs text-xs font-semibold text-slate-600 mb-3">
             <span className="w-2 h-2 rounded-full bg-emerald-500" />
-            UnB / FCTE · Projeto de Algoritmos · Módulo 4 (Programação Dinâmica)
+            UnB / FCTE · Engenharia de Software · Programação Dinâmica
           </div>
 
           <h1 className="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">
@@ -77,7 +77,7 @@ function App() {
             <strong>Dupla 16:</strong> Rodrigo Henrique Donato &amp; Daniel de Oliveira Lira
           </span>
           <span className="font-mono">
-            Kleinberg &amp; Tardos — Cap. 6 (Seções 6.1 e 6.4)
+            Weighted Interval Scheduling · Knapsack 0-1
           </span>
         </div>
       </footer>

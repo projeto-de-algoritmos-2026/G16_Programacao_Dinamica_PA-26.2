@@ -10,11 +10,13 @@ const buildInitialItems = (presetKey) =>
   }));
 
 export default function KnapsackPlanner() {
-  const [presetKey, setPresetKey] = useState('classicSlide');
-  const [capacityW, setCapacityW] = useState(knapsackPresets.classicSlide.defaultCapacity);
-  const [items, setItems] = useState(() => buildInitialItems('classicSlide'));
+  const [presetKey, setPresetKey] = useState('unbSemester');
+  const [capacityW, setCapacityW] = useState(knapsackPresets.unbSemester.defaultCapacity);
+  const [items, setItems] = useState(() => buildInitialItems('unbSemester'));
 
   const currentPreset = knapsackPresets[presetKey];
+  const weightUnit = currentPreset.weightUnit ?? 'créd.';
+  const weightLabel = currentPreset.weightLabel ?? 'Créd. (w)';
 
   const handlePresetChange = (nextKey) => {
     const nextPreset = knapsackPresets[nextKey];
@@ -142,7 +144,7 @@ export default function KnapsackPlanner() {
                   Seleção PD (Ótimo Global)
                 </h3>
                 <span className="text-xs font-mono font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">
-                  {analysis.totalWeightUsed} / {capacityW} créd. · {analysis.optimalValue} valor
+                  {analysis.totalWeightUsed} / {capacityW} {weightUnit} · {analysis.optimalValue} valor
                 </span>
               </div>
 
@@ -200,7 +202,7 @@ export default function KnapsackPlanner() {
                   Seleção Ambiciosa (Maior vᵢ / wᵢ)
                 </h3>
                 <span className="text-xs font-mono font-bold text-amber-800 bg-amber-100 px-2 py-0.5 rounded">
-                  {analysis.greedyComparison.totalWeightUsed} / {capacityW} créd. ·{' '}
+                  {analysis.greedyComparison.totalWeightUsed} / {capacityW} {weightUnit} ·{' '}
                   {analysis.greedyComparison.totalValue} valor
                 </span>
               </div>
@@ -223,7 +225,7 @@ export default function KnapsackPlanner() {
                         <span className="font-bold text-slate-800">{item.name}</span>
                       </div>
                       <div className="font-mono shrink-0 flex items-center gap-2">
-                        <span className="text-slate-400 text-[11px]">({item.ratio}/créd.)</span>
+                        <span className="text-slate-400 text-[11px]">({item.ratio}/{weightUnit})</span>
                         <span className="text-slate-500">w={item.weight}</span>
                         <span className="font-bold text-amber-700">v={item.value}</span>
                       </div>
@@ -450,7 +452,7 @@ export default function KnapsackPlanner() {
 
                     <div className="flex items-center gap-2 shrink-0">
                       <div className="flex flex-col items-end">
-                        <span className="text-[10px] font-bold text-slate-400 uppercase">Créd. (w)</span>
+                        <span className="text-[10px] font-bold text-slate-400 uppercase">{weightLabel}</span>
                         <input
                           type="number"
                           min={1}

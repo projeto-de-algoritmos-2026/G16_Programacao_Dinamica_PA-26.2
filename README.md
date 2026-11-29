@@ -19,7 +19,7 @@ Aplicação web interativa desenvolvida em **React + Vite** para auxiliar estuda
 
 ## 🎥 Apresentação em Vídeo
 
-> 🔗 **Link do Vídeo:** [Clique aqui para assistir à apresentação no YouTube](COLE_O_LINK_DO_SEU_VIDEO_AQUI)
+> 🔗 **Link do Vídeo:** [Clique aqui para assistir à apresentação no YouTube](https://youtu.be/d9Twtory5ro)
 
 * **Duração:** ~4 a 5 minutos (100% na aplicação em execução, sem exibição de código-fonte)
 * **Tópicos abordados:**
